@@ -1,9 +1,47 @@
-<html>
-<head>
-    <title>Dummy</title>
-</head>
-<body>
-    <h1>Project Dummy</h1>
-    <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Laudantium temporibus animi necessitatibus nemo quia facere accusantium quis, provident odio reiciendis repudiandae consectetur porro aspernatur pariatur quae eos odit iusto voluptate!</p>
-</body>
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#101a27" />
+    <title>Lane Five — Bowling Night</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="shell">
+      <header class="topbar">
+        <a class="brand" href="#" aria-label="Lane Five home"><span class="brand-mark">L5</span><span>LANE FIVE</span></a>
+        <div class="session-pill"><span class="live-dot"></span> FRIDAY LEAGUE <span class="divider">/</span> 19:42</div>
+        <button class="icon-button" id="reset-game" aria-label="Reset game" title="Reset game">↻</button>
+      </header>
+
+      <section class="intro">
+        <div><p class="eyebrow">BOWLING CLUB · SESSION 024</p><h1>One game, five<br /><span>good frames.</span></h1><p class="subhead">Knock down pins. Rack up points. Enjoy the night.</p></div>
+        <div class="lane-art" aria-hidden="true"><div class="lane-line"></div><div class="pin pin-one">●</div><div class="pin pin-two">●</div><div class="pin pin-three">●</div><div class="pin pin-four">●</div><div class="pin pin-five">●</div><div class="pin pin-six">●</div><div class="pin pin-seven">●</div><div class="pin pin-eight">●</div><div class="pin pin-nine">●</div><div class="pin pin-ten">●</div><div class="ball">●</div></div>
+      </section>
+
+      <section class="game-layout" aria-label="Bowling game">
+        <div class="scorecard-panel">
+          <div class="section-heading"><div><p class="eyebrow">THE GAME</p><h2>Scorecard</h2></div><span class="frame-label" id="frame-label">FRAME 01 / 10</span></div>
+          <div class="scorecard-wrap"><table class="scorecard"><thead><tr id="frame-headers"><th class="player-col">PLAYER</th></tr></thead><tbody id="score-rows"></tbody></table></div>
+          <div class="legend"><span><i class="legend-strike">X</i> Strike</span><span><i class="legend-spare">/</i> Spare</span><span><i class="legend-open">—</i> Open</span></div>
+        </div>
+        <aside class="turn-panel">
+          <p class="eyebrow">NOW ON THE LANE</p>
+          <div class="player-avatar" id="player-avatar">M</div>
+          <h2 id="current-player">Mia</h2>
+          <p class="turn-caption" id="turn-caption">Your first roll · Frame 1</p>
+          <div class="pins-status"><span>PIN COUNT</span><strong><span id="pins-left">10</span><small> / 10</small></strong><div class="pin-track"><span id="pin-track-fill"></span></div></div>
+          <label class="roll-label" for="pins-input">How many pins fell?</label>
+          <div class="roll-control"><input id="pins-input" type="number" min="0" max="10" value="0" inputmode="numeric" aria-describedby="roll-hint" /><span>PINS</span></div>
+          <p class="roll-hint" id="roll-hint">Enter the number of pins knocked down on this roll.</p>
+          <button class="primary-button" id="record-roll">Record roll <span>↗</span></button>
+          <button class="text-button" id="undo-roll" disabled>Undo last roll</button>
+          <p class="status-message" id="status-message" role="status" aria-live="polite"></p>
+        </aside>
+      </section>
+      <footer><span>LANE FIVE BOWLING CLUB</span><span>GOOD GAME, GREAT COMPANY.</span></footer>
+    </main>
+    <script type="module" src="app.js"></script>
+  </body>
 </html>
