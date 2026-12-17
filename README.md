@@ -1,6 +1,6 @@
 # Lane Five Bowling Scorecard
 
-This repository is the code checkout for the [Unified Agent Environment project example](https://github.com/UnifiedAgentEnvironment/dummy-project-config). It contains a small, framework-free bowling scorecard and a Playwright suite in separate top-level project paths.
+This repository is the code checkout for the [Unified Agent Environment v2 project example](https://github.com/UnifiedAgentEnvironment/dummy-project-config). It contains a small, framework-free bowling scorecard and a Playwright suite in separate top-level project paths.
 
 ## Project paths
 
