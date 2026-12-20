@@ -9,4 +9,8 @@ This repository is the code checkout for the [Unified Agent Environment v2 proje
 
 The interface owns presentation and input. `frontend/game.js` owns turn progression and scoring. Strike bonuses are the next prepared OpenSpec change.
 
+## Managed workspace
+
+Follow the [project configuration example](https://github.com/UnifiedAgentEnvironment/dummy-project-config#local-setup) to register this checkout. Apply projects the enabled instructions, skills, and native agent hook settings into this checkout. The profile and environment selections for `frontend/` and `playwright/` live in the separate configuration repository. With shell integration initialized, select this checkout through `agentenv workspace load` and press Enter to load it.
+
 To run the application locally, serve this repository root (for example, `python3 -m http.server 4173`) and open `/frontend/`. To run browser tests, see `playwright/README.md`.
