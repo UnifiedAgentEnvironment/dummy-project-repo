@@ -11,6 +11,8 @@ The interface owns presentation and input. `frontend/game.js` owns turn progress
 
 ## Managed workspace
 
+The separate configuration uses the `uae@v2` contract supported by AgentEnv 2.1.
+
 Follow the [project configuration example](https://github.com/UnifiedAgentEnvironment/dummy-project-config#local-setup) to register this checkout. Apply projects the enabled instructions, skills, and native agent hook settings into this checkout. The profile and environment selections for `frontend/` and `playwright/` live in the separate configuration repository. With shell integration initialized, select this checkout through `agentenv workspace load` and press Enter to load it.
 
 To run the application locally, serve this repository root (for example, `python3 -m http.server 4173`) and open `/frontend/`. To run browser tests, see `playwright/README.md`.
