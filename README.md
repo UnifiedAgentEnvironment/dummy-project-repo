@@ -18,3 +18,8 @@ Follow the [project configuration example](https://github.com/UnifiedAgentEnviro
 To run the application locally, serve this repository root (for example, `python3 -m http.server 4173`) and open `/frontend/`. To run browser tests, see `playwright/README.md`.
 
 Shared project instructions are generated in `AGENTS.md` at each configured scope. Claude Code reads them directly. Project context is available under `docs/project` through the configured specification location.
+
+Native plugin registrations and credentials live in the separate
+configuration checkout's `.agenthome/`. The code checkout retains native
+skill and Marketplace paths. Use `agentenv apply` to reconcile changes to
+the selected plugins before starting an agent.
