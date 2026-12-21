@@ -21,6 +21,35 @@ test.beforeEach(async ({ page }) => {
   await page.goto('/frontend/');
 });
 
+test('accepts successive rolls with Enter and keeps the empty input focused', async ({ page }) => {
+  const input = page.locator('#pins-input');
+  await expect(input).toBeEmpty();
+  await expect(input).toBeFocused();
+  await input.press('Enter');
+  await expect(page.locator('#status-message')).toContainText('Enter a number');
+  await expect(page.locator('#turn-caption')).toContainText('first roll');
+  await input.fill('3');
+  await input.press('Enter');
+  await expect(input).toBeEmpty();
+  await expect(input).toBeFocused();
+  await expect(page.locator('#turn-caption')).toContainText('second roll');
+  await input.fill('0');
+  await input.press('Enter');
+  await expect(input).toBeEmpty();
+  await expect(input).toBeFocused();
+  await expect(page.locator('#current-player')).toHaveText('Jonas');
+  await expect(page.locator('#score-rows tr').first().locator('.frame-score').first()).toHaveText('3');
+  await input.fill('4');
+  await input.press('Enter');
+  await expect(page.locator('#score-rows tr').first().locator('.frame-score').first()).toHaveText('3');
+  await expect(page.locator('#score-rows tr').nth(1).locator('.frame-box').first()).toHaveText('4');
+  await expect(input).toBeEmpty();
+  await expect(input).toBeFocused();
+  await page.locator('#reset-game').click();
+  await expect(input).toBeEmpty();
+  await expect(input).toBeFocused();
+});
+
 test('shows five players and advances to the next bowler after a frame', async ({ page }) => {
   await expect(page.locator('#score-rows tr')).toHaveCount(5);
   await expect(page.locator('#current-player')).toHaveText('Mia');

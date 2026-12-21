@@ -33,9 +33,9 @@
           <p class="turn-caption" id="turn-caption">Your first roll · Frame 1</p>
           <div class="pins-status"><span>PIN COUNT</span><strong><span id="pins-left">10</span><small> / 10</small></strong><div class="pin-track"><span id="pin-track-fill"></span></div></div>
           <label class="roll-label" for="pins-input">How many pins fell?</label>
-          <div class="roll-control"><input id="pins-input" type="number" min="0" max="10" value="0" inputmode="numeric" aria-describedby="roll-hint" /><span>PINS</span></div>
+          <div class="roll-control"><input id="pins-input" type="number" min="0" max="10" inputmode="numeric" aria-describedby="roll-hint" autofocus /><span>PINS</span></div>
           <p class="roll-hint" id="roll-hint">Enter the number of pins knocked down on this roll.</p>
-          <button class="primary-button" id="record-roll">Record roll <span>↗</span></button>
+          <button class="primary-button" id="record-roll" type="button">Record roll <span>↗</span></button>
           <button class="text-button" id="undo-roll" disabled>Undo last roll</button>
           <p class="status-message" id="status-message" role="status" aria-live="polite"></p>
         </aside>

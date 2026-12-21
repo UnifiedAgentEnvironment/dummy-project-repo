@@ -78,7 +78,7 @@ document.querySelector('#record-roll').addEventListener('click', () => {
   const input = document.querySelector('#pins-input');
   const pins = Number(input.value);
   const max = Number(input.max);
-  if (!Number.isInteger(pins) || pins < 0 || pins > max) {
+  if (input.value === '' || !Number.isInteger(pins) || pins < 0 || pins > max) {
     document.querySelector('#status-message').textContent = `Enter a number between 0 and ${max}.`;
     input.focus();
     return;
@@ -93,8 +93,9 @@ document.querySelector('#record-roll').addEventListener('click', () => {
     if (game.frame >= 10) game.finished = true;
     if (games.some((entry) => !entry.finished)) activeIndex = game.finished ? games.findIndex((entry) => !entry.finished) : nextPlayerIndex(games, activeIndex);
   }
-  input.value = '0';
+  input.value = '';
   render();
+  if (!games.every((entry) => entry.finished)) input.focus();
 });
 
 document.querySelector('#undo-roll').addEventListener('click', () => {
@@ -113,13 +114,22 @@ document.querySelector('#reset-game').addEventListener('click', () => {
   history.length = 0;
   for (const game of games) Object.assign(game, { rolls: [], frame: 0, frameRolls: [], finished: false });
   activeIndex = 0;
-  document.querySelector('#pins-input').value = '0';
+  const input = document.querySelector('#pins-input');
+  input.value = '';
   document.querySelector('#status-message').textContent = 'A new game has started.';
   render();
+  input.focus();
 });
 
 document.querySelector('#pins-input').addEventListener('input', () => {
   document.querySelector('#status-message').textContent = '';
+});
+
+document.querySelector('#pins-input').addEventListener('keydown', (event) => {
+  if (event.key === 'Enter' && !event.isComposing && !event.repeat) {
+    event.preventDefault();
+    document.querySelector('#record-roll').click();
+  }
 });
 
 render();
