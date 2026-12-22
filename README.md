@@ -19,6 +19,14 @@ To run the application locally, serve this repository root (for example, `python
 
 Shared project instructions are generated in `AGENTS.md` at each configured scope. Claude Code reads them directly. Project context is available under `docs/project` through the configured specification location.
 
+The configuration repository's instruction and settings templates can use
+`<AGENTENV_CONFIG_PATH>` for its canonical absolute path and
+`<AGENTENV_CODE_PATH>` for this code checkout's canonical absolute path.
+AgentEnv resolves both when it generates managed files. The placeholders
+share a value in Single Repository. The templates live in the [project configuration](https://github.com/UnifiedAgentEnvironment/dummy-project-config),
+and the [framework contract](https://github.com/UnifiedAgentEnvironment/framework/blob/main/docs/PROJECT-CONFIGURATION.md#repository-path-placeholders)
+describes their use in Markdown, JSON and TOML.
+
 Native plugin registrations and credentials live in the separate
 configuration checkout's `.agenthome/`. The code checkout retains native
 skill and Marketplace paths. Use `agentenv apply` to reconcile changes to
